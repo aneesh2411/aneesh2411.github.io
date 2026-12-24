@@ -1,67 +1,223 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aneesh Kalisapudi — software engineer building reliable backend systems and production AI agents.">
-<meta name="theme-color" content="#f6f6f3">
-<title>Aneesh Kalisapudi — Software Engineer</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script defer src="script.js"></script>
-</head>
-<body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aneesh Kalisapudi — Software Engineer · Voice AI & Backend</title>
+<meta name="description" content="Aneesh Kalisapudi builds real-time voice agents, backend systems and open-source tools for testing AI calls. Based in Irving, Texas.">
+<meta name="theme-color" content="#080c0e">
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#87f5d4;--line:#ffffff24;--soft:#acb7ba}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080c0e;color:#f5f8f8;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;transition:.24s}
+button{font:inherit;background:none;border:none;cursor:pointer}
+a:hover,button:hover,em{color:var(--mint)}
+em{font-style:normal}
+:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+.skip{position:fixed;top:-100px;background:black;padding:12px;z-index:10}.skip:focus{top:0}
+.wrap{width:min(86%,1320px);margin:auto}
+nav,.links,.row,.actions,.logo,.pill,.controls{display:flex;align-items:center}
+nav,.row{justify-content:space-between}
+nav{height:96px;border-bottom:1px solid var(--line);font-size:15px}
+.logo{font-size:29px;font-weight:700;letter-spacing:-2px;line-height:1}
+.logo svg{width:37px;margin-right:10px;color:var(--mint)}
+.links{gap:40px;color:#c1cacb}
+.pill{border-radius:50px;border:1px solid #ffffff42;gap:15px;padding:12px 22px;font-size:15px;font-weight:500;width:fit-content}
+.pill:hover{border-color:var(--mint);transform:translateY(-2px)}
+.primary{background:var(--mint);border-color:transparent;color:#061e18;font-weight:600}
+.primary:hover{background:#bcffeb;color:#061e18}
+.hero{isolation:isolate;position:relative;overflow:hidden}
+.stage{min-height:clamp(620px,calc(100svh - 180px),880px);display:flex;align-items:center;position:relative}
+.intro{position:relative;z-index:1;padding:68px 0;width:52%;pointer-events:auto}
+.intro a{pointer-events:auto}
+.mono,small{font:500 12px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.11em}
+.label{display:flex;align-items:center;gap:14px;color:var(--mint)}
+.label:before{content:"";width:32px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:min(9.1vw,140px);line-height:.94;letter-spacing:-.043em;font-weight:550;margin:29px 0 24px -.045em}
+p{color:var(--soft);max-width:50ch}
+.intro p{font-size:clamp(18px,1.5vw,23px);max-width:24em;letter-spacing:-.02em}
+.actions{gap:28px;margin-top:34px;flex-wrap:wrap;font-size:15px}
+.actions a:not(.pill){display:flex;align-items:center;gap:9px}
+.art{position:absolute;width:min(61%,680px);left:76.5%;transform:translateX(-50%);aspect-ratio:1;z-index:0;display:grid;place-items:center;background:radial-gradient(ellipse,#0c302e88,transparent 67%)}
+canvas{transform:translateY(-4%) scale(.89);width:100%;height:100%;display:block;touch-action:pan-y}
+.controls{position:absolute;bottom:max(7%,calc(50% - 295px));gap:14px;font-size:10px;color:var(--soft)}
+.controls button{border:1px solid var(--line);border-radius:50%;height:40px;width:40px;display:grid;place-items:center;padding:0}
+.controls button:hover{background:#19322e}
+.meta{border-top:1px solid var(--line);color:var(--soft);height:84px;font-size:11px}
+.meta span{display:flex;align-items:center;gap:12px}
+.dot{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px #79ffda99}
+section:not(.hero),footer{padding:104px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(45px,5.6vw,86px);line-height:1.04;letter-spacing:-.065em;font-weight:500;margin:20px 0 55px}
+h3{font-size:clamp(28px,3vw,46px);line-height:1.1;letter-spacing:-.05em;font-weight:500;margin:16px 0}
+article,.split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+article{padding:48px 0;border-top:1px solid var(--line)}
+article p,.split p{font-size:18px}
+small{color:var(--mint)}
+.demo{background:linear-gradient(130deg,#112223,#0d1417);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,45px)}
+.demo .row,.demo p{font-size:14px}
+.demo .row{border-top:1px solid var(--line);padding:13px 0;gap:12px}
+.demo .row:first-of-type{margin-top:22px}
+.demo strong{display:block;font-size:19px;margin:20px 0 5px}
+.demo svg{display:block;width:100%;height:85px;margin:18px 0}
+.choices{display:flex;gap:6px;flex-wrap:wrap}
+.choices button{border:1px solid var(--line);border-radius:22px;padding:6px 13px;font-size:13px}
+button[aria-pressed=true]{background:var(--mint);color:#09211c}
+.warn{color:#ffc590}
+details{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:21% 1fr auto;align-items:center;cursor:pointer;padding:26px 0;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:25px;color:var(--mint)}
+details[open] summary:after{content:'−'}
+summary b{font-size:clamp(22px,2.5vw,38px);font-weight:500;letter-spacing:-.04em}
+summary span{display:block;color:var(--soft);font-size:15px}
+details p{margin:0 0 28px calc(21% + 12px);max-width:65ch}
+.split{align-items:start}.split p+p{margin-top:16px}
+.edu{border-left:1px solid var(--line);padding-left:10%}
+.edu b{display:block;margin-top:20px;font-weight:500;font-size:20px}
+footer{background:radial-gradient(ellipse at 15% 120%,#103934,transparent 65%);padding-bottom:28px}
+footer h2{margin-bottom:24px}footer .meta{margin-top:90px}
+@media(max-width:950px){
+.stage{min-height:560px}.intro p{font-size:17px}.controls{bottom:0}.links{gap:23px}
+article{gap:4%}.demo .row{flex-wrap:wrap}
+}
+@media(max-width:740px){
+.wrap{width:88%}nav{height:74px}.logo{font-size:23px}.logo svg{width:27px;margin-right:5px}.links{gap:15px;font-size:13px}nav .pill{padding:7px 13px;font-size:13px;gap:6px}.links a:last-child{display:none}
+.stage{display:block}.intro{width:100%;padding:55px 0 0}.intro p{max-width:23em}
+h1{font-size:17vw;margin:23px 0 20px}.actions{margin-top:25px;gap:24px}.mono{font-size:11px}
+.art{position:relative;width:min(120%,520px);right:auto;left:50%;transform:translateX(-50%);margin:-5% 0 24px}
+canvas{transform:translateY(-3%) scale(.94)}.controls{bottom:1%;font-size:10px}.meta{font-size:9px;height:66px}.meta span{gap:7px}
+section:not(.hero),footer{padding:65px 0}h2{margin-bottom:33px}article,.split{grid-template-columns:1fr;gap:30px}article{padding:35px 0}article:last-child{padding-bottom:0}
+summary{grid-template-columns:1fr auto;gap:5px}summary small{grid-column:1/-1}details p{margin-left:0}.edu{padding:25px 0 0;border:0;border-top:1px solid var(--line)}footer{padding-bottom:10px}
+}
+@media(max-width:370px){.logo svg{display:none}.links{gap:9px}.meta time{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav-shell">
-<nav class="nav wrap" aria-label="Main navigation">
-<a class="mark" href="#" aria-label="Aneesh Kalisapudi, home">ak<span>.</span></a>
-<button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
-<div class="nav-links" id="nav-links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="nav-contact" href="#contact">Connect <span aria-hidden="true">↗</span></a></div>
-</nav>
-</header>
+<header class="wrap"><nav aria-label="Main">
+<a href="#top" class="logo" aria-label="Aneesh Kalisapudi home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17v6M10 10v20M17 3v34M24 13v14M31 7v26M38 17v6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></svg>ak.</a>
+<div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></div>
+<a class="pill" href="#contact">Contact <span>↗</span></a>
+</nav></header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-copy">
-<p class="eyebrow"><span class="dot"></span> Aneesh Kalisapudi <span class="separator"></span> Software engineer</p>
-<h1 id="hero-title">Building AI<br>that <em>holds up.</em></h1>
-<p class="intro">From backend services to real-time voice agents, I build software that works in production, not just in a demo.</p>
-<div class="hero-actions"><a class="button dark" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/aneesh2411" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+<section class="hero" aria-label="Introduction"><div class="wrap">
+<div class="stage">
+<div class="intro"><div class="mono label">Software engineer</div>
+<h1>Aneesh<br>Kalisapudi<em>.</em></h1>
+<p>I build real-time voice agents and backend systems that handle thousands of calls a day.</p>
+<div class="actions"><a href="#work" class="pill primary">View my work <span>↓</span></a><a href="https://github.com/aneesh2411">GitHub ↗</a></div></div>
+<div class="art"><canvas aria-hidden="true"></canvas><div class="controls mono"><button id="pause" aria-label="Pause animation">Ⅱ</button><span id="mode">01 / Voice</span><button id="next" aria-label="Next waveform">→</button></div></div>
 </div>
-<div class="hero-art" aria-hidden="true">
-<svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" class="signal">
-<defs>
-<radialGradient id="glow"><stop stop-color="#b9dcf9" stop-opacity=".8"/><stop offset="1" stop-color="#c7d5f0" stop-opacity="0"/></radialGradient>
-<linearGradient id="line" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9fb3d4" stop-opacity=".06"/><stop offset=".32" stop-color="#92b3e9"/><stop offset=".6" stop-color="#3b75ca"/><stop offset=".85" stop-color="#83abdc"/><stop offset="1" stop-color="#adc9e8" stop-opacity=".08"/></linearGradient>
-<filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
-</defs>
-<ellipse cx="376" cy="278" rx="325" ry="236" fill="url(#glow)" filter="url(#blur)"/>
-<g fill="none" stroke="url(#line)" stroke-linecap="round" class="wave-lines"></g>
-<g fill="#356bbb"><circle cx="357" cy="266" r="4"/><circle cx="456" cy="199" r="3"/><circle cx="521" cy="291" r="2"/></g>
-</svg>
-<div class="art-caption"><span><i></i> SIGNAL / SYSTEM</span><span>01 — 03</span></div>
-</div>
-<div class="hero-foot"><span>Applied AI · Backend · Forward-deployed engineering</span><span>Based in Texas, USA <span aria-hidden="true">✳</span></span></div>
-</section>
-<section class="section wrap" id="work" aria-labelledby="work-title">
-<div class="section-heading"><p class="eyebrow">01 / Selected projects</p><h2 id="work-title">Experiments with<br>real consequences.</h2><p>Two open-source projects exploring how to make voice AI more dependable, from the first word to the final action.</p></div>
-<article class="feature project dark-project">
-<div class="project-copy"><p class="tag"><span class="status-light"></span> OPEN SOURCE · PYTHON</p><h3>WhoAnswered.</h3><p class="project-lead">The first two seconds matter.</p><p>An evaluation suite for outbound calls that tests whether a detector recognizes a human, voicemail or call screener, or abstains when uncertain.</p><div class="chips"><span>29 synthetic scenarios</span><span>Replay harness</span><span>Reference detectors</span></div><div class="project-links"><a href="https://aneesh2411.github.io/whoanswered/" target="_blank" rel="noopener noreferrer">Project site ↗</a><a href="https://github.com/aneesh2411/whoanswered" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div>
-<div class="demo detector" aria-label="Illustrative call detection example"><div class="demo-top"><span>CALL OPENING</span><span class="tiny-pill">ILLUSTRATION</span></div><div class="demo-label"><span>00:00</span><span>00:02</span></div><div class="waveform" aria-hidden="true"></div><div class="classifiers" role="group" aria-label="Choose an illustrative call opening"><button data-case="human" aria-pressed="true">Human</button><button data-case="voicemail" aria-pressed="false">Voicemail</button><button data-case="uncertain" aria-pressed="false">Uncertain</button></div><div class="decision" aria-live="polite"><span class="decision-icon" aria-hidden="true">✓</span><div><small>EXAMPLE DECISION</small><strong id="decision-label">Human pickup</strong><p id="decision-copy">A greeting followed by a pause.</p></div></div><p class="demo-note">Illustrative UI only. Benchmark inputs are synthetic; real phone audio is untested.</p></div>
-</article>
-<article class="feature project light-project">
-<div class="project-copy"><p class="tag">OPEN SOURCE · RELIABILITY</p><h3>Subpoena.</h3><p class="project-lead">Every claim needs a receipt.</p><p>An independent audit tool that checks what voice agents promise against system-of-record evidence and flags inconsistencies after the call.</p><div class="chips"><span>Claim reconciliation</span><span>Evidence reports</span><span>Offline evaluation</span></div><div class="project-links"><a href="https://github.com/aneesh2411/subpoena" target="_blank" rel="noopener noreferrer">Explore the repository ↗</a></div></div>
-<div class="demo audit" aria-label="Illustrative audit results"><div class="demo-top"><span>POST-CALL AUDIT</span><span class="tiny-pill pale">SIMULATED EXAMPLE</span></div><div class="audit-summary"><span class="audit-symbol">≠</span><div><small>RESULT</small><strong>Discrepancy found</strong></div></div><div class="audit-row"><div><b>Appointment booked</b><span>Claim: 2:30 PM · Record: 3:30 PM</span></div><span class="badge warning">Mismatch</span></div><div class="audit-row"><div><b>Confirmation sent</b><span>No matching message receipt</span></div><span class="badge warning">Missing</span></div><div class="audit-row"><div><b>Cancellation</b><span>Matching record found</span></div><span class="badge success">Verified</span></div><p class="demo-note">A conceptual view of the repository’s offline demo.</p></div>
-</article>
-</section>
-<section class="section wrap" id="experience" aria-labelledby="experience-title"><div class="section-heading"><p class="eyebrow">02 / Experience</p><h2 id="experience-title">From services<br>to intelligent systems.</h2><p>A foundation in APIs and data infrastructure, now applied to customer-facing AI products.</p></div>
-<div class="experience-grid">
-<article class="job current"><p class="job-date">2026 — Present <span class="current-label"><i></i> Current</span></p><h3>Astria Digital</h3><p class="role">Solutions Engineer · AI &amp; software engineering</p><p>Develop production voice agents, tool-calling workflows, retrieval and release evaluations. Work directly with customers from workflow discovery through rollout, alongside team and product responsibilities.</p><div class="chips"><span>Python</span><span>Twilio</span><span>LangGraph</span><span>MCP</span><span>Langfuse</span></div></article>
-<article class="job"><p class="job-date">2024 — 2025</p><h3>Thinksimpl</h3><p class="role">Software Engineer · Backend &amp; data systems</p><p>Built and maintained AWS data pipelines, reusable ingestion frameworks and production monitoring for high-volume analytics.</p><div class="chips"><span>Python</span><span>AWS</span><span>Snowflake</span><span>PySpark</span></div></article>
-<article class="job"><p class="job-date">2023</p><h3>Arizona State University</h3><p class="role">Software Engineering Intern</p><p>Developed FastAPI endpoints and React/Next.js analytics dashboards, connecting backend data to user-facing experiences.</p><div class="chips"><span>FastAPI</span><span>React</span><span>TypeScript</span></div></article>
-<article class="job"><p class="job-date">2021</p><h3>Wipro</h3><p class="role">Project Engineer · Backend</p><p>Built Java microservices, optimized database queries and automated releases using Docker and Jenkins.</p><div class="chips"><span>Java</span><span>Spring Boot</span><span>Jenkins</span></div></article>
+<div class="row meta mono"><span><i class="dot"></i> Irving, TX <time></time></span><a href="#work">Scroll to explore ↓</a></div>
 </div></section>
-<section class="section wrap about" id="about"><div class="about-title"><p class="eyebrow">03 / About</p><h2>Curiosity.<br>Then craft.</h2><p>I’m drawn to the space where software meets people: tight feedback loops, systems that fail gracefully, and products that solve a genuine problem.</p><a class="text-link" href="#contact">Let's connect ↗</a></div><div class="about-detail"><div class="skill-block"><span>01</span><div><h3>Applied AI</h3><p>LLM agents, RAG, tool calling, evaluations, conversational AI</p></div></div><div class="skill-block"><span>02</span><div><h3>Backend &amp; systems</h3><p>Python, Java, APIs, microservices, AWS, SQL, observability</p></div></div><div class="skill-block"><span>03</span><div><h3>Product engineering</h3><p>TypeScript, React, customer discovery, deployment and iteration</p></div></div><div class="education"><p class="eyebrow">EDUCATION</p><h3>MS, Computer Software Engineering</h3><p>Arizona State University</p><h3>BTech, Computer Science</h3><p>Amrita University</p></div></div></section>
-<section class="contact wrap" id="contact"><p class="eyebrow">04 / Connect</p><h2>Let's build something<br>worth using.</h2><p>Interested in applied AI, backend engineering and thoughtful product development.</p><div class="contact-links"><a class="button dark" href="https://linkedin.com/in/aneesh24/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button outline" href="https://github.com/aneesh2411" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
+<section id="work" class="wrap">
+<div class="label mono">01 / Open source</div><h2>Selected work<em>.</em></h2>
+<article><div><small>Python · Call detection</small><h3>WhoAnswered</h3>
+<p>Who picked up the phone? I built a replay tool that tests how detectors handle 29 synthetic call openings, including people, voicemail and call screeners.</p>
+<div class="actions"><a class="pill" href="https://aneesh2411.github.io/whoanswered/">Project site ↗</a><a href="https://github.com/aneesh2411/whoanswered">Source ↗</a></div></div>
+<div class="demo"><small>Illustrative call · 0–2 seconds</small>
+<svg id="wave" viewBox="0 0 400 80" aria-hidden="true" preserveAspectRatio="none"></svg>
+<div class="choices"><button aria-pressed="true">Human</button><button aria-pressed="false">Voicemail</button><button aria-pressed="false">Uncertain</button></div>
+<div aria-live="polite" id="result"><strong>“Hello?”</strong><p>A short greeting followed by a pause.</p></div></div></article>
+<article><div><small>Python · Post-call audit</small><h3>Subpoena</h3>
+<p>An agent says the appointment is booked. Did it actually happen? Subpoena checks the agent’s claims against records and flags missing or conflicting evidence.</p>
+<div class="actions"><a class="pill" href="https://github.com/aneesh2411/subpoena">View source ↗</a></div></div>
+<div class="demo"><small>Simulated audit</small>
+<div class="row"><div>Appointment booked<p>Promised 2:30 PM · Recorded 3:30 PM</p></div><span class="warn">Mismatch</span></div>
+<div class="row"><div>Confirmation sent<p>No message receipt found</p></div><span class="warn">Missing</span></div>
+<div class="row"><div>Previous booking canceled<p>Cancellation record found</p></div><em>Verified</em></div></div></article>
+</section>
+<section id="experience" class="wrap"><div class="label mono">02 / Experience</div><h2>Where I’ve worked<em>.</em></h2>
+<details open><summary><small>2026 — Present</small><div><b>Astria Digital</b><span>Solutions Engineer</span></div></summary><p>I work with customers to map call flows, build Twilio voice agents and train teams during rollout. I added automated checks in Langfuse that caught three regressions before release.</p></details>
+<details ><summary><small>2024 — 2025</small><div><b>Thinksimpl</b><span>Software Engineer</span></div></summary><p>I built Python and PySpark pipelines that moved over 3 TB a day into Snowflake. I added schema checks, retries and CloudWatch alerts to catch failures and recover from them.</p></details>
+<details ><summary><small>2023</small><div><b>Arizona State University</b><span>Software Engineering Intern</span></div></summary><p>I built FastAPI endpoints and React dashboards for a university analytics application used by more than 1,000 people.</p></details>
+<details ><summary><small>2021</small><div><b>Wipro</b><span>Project Engineer</span></div></summary><p>I developed Java and Spring Boot microservices, tuned database queries and automated deployments with Docker and Jenkins.</p></details>
+</section>
+<section id="about" class="wrap"><div class="label mono">03 / About</div><h2>Behind the calls<em>.</em></h2>
+<div class="split"><div><p>When I build a voice agent, I work with the people who answer the phones. They know when a caller needs a quick answer and when it’s time to bring in a person.</p><p>I turn those conversations into Python APIs, retrieval tools and tests that replay what went wrong on a call.</p></div>
+<div class="edu"><small>Education</small><b>MS, Computer Software Engineering</b><p>Arizona State University</p><b>BTech, Computer Science</b><p>Amrita University</p></div></div></section>
 </main>
-<footer class="wrap footer"><a class="mark" href="#" aria-label="Back to top">ak<span>.</span></a><span>© <span id="year">2026</span> Aneesh Kalisapudi</span><a href="#main">Back to top ↑</a></footer>
-</body></html>
+<footer id="contact"><div class="wrap"><div class="label mono">04 / Contact</div><h2>Let’s talk<em>.</em></h2><p>Working on voice AI, backend systems or a customer deployment? Reach me on LinkedIn.</p>
+<div class="actions"><a class="pill primary" href="https://linkedin.com/in/aneesh24/">LinkedIn ↗</a><a href="https://github.com/aneesh2411">GitHub ↗</a></div>
+<div class="row meta mono">© 2026 Aneesh Kalisapudi<a href="#top">Back to top ↑</a></div></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
+function tick(){$('time').textContent=clock.format(new Date())}
+tick();setInterval(tick,15000);
+const samples=[
+['“Hello?”','A short greeting followed by a pause.'],
+['“You’ve reached…”','Continuous speech suggests a recorded greeting.'],
+['No clear greeting','Too little evidence to classify. The detector should abstain.']
+];
+function showSample(k){
+ document.querySelectorAll('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ $('#result strong').textContent=samples[k][0];
+ $('#result p').textContent=samples[k][1];
+ let d='';
+ for(let i=0;i<100;i++){
+  const peak=(x,w)=>Math.exp(-(((i-x)/w)**2));
+  const level=[peak(18,6)+peak(33,9),.45+.3*Math.sin(i*.32)+.22*Math.sin(i*.76),.15*peak(43,5)][k];
+  const a=1+level*(22+13*Math.sin(i*13.7));
+  d+='M'+(i*4+2)+' '+(40-a)+'v'+2*a;
+ }
+ $('#wave').innerHTML='<path stroke="#87f5d4" stroke-width="2" stroke-linecap="round" d="'+d+'"/>';
+}
+document.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=()=>showSample(i));showSample(0);
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=motion.matches,visible=true,mode=0,t=0,last=0,frame,x=0,y=0,tx=0,ty=0;
+const {sin,cos,PI}=Math;
+function resize(){
+ const size=Math.min(1440,Math.round(canvas.clientWidth*devicePixelRatio));
+ canvas.width=canvas.height=size;ctx.setTransform(size/800,0,0,size/800,0,0);draw()
+}
+function draw(){
+ ctx.clearRect(0,0,800,800);ctx.globalCompositeOperation='lighter';
+ const grad=ctx.createLinearGradient(150,140,620,630);
+ grad.addColorStop(0,'#407fbe');grad.addColorStop(.4,'#5ce9da');grad.addColorStop(.69,'#97ffce');grad.addColorStop(1,'#218aa5');
+ ctx.strokeStyle=grad;
+ const n=360,points=[];
+ for(let j=0;j<=n;j++){
+  const u=j*2*PI/n, a=u+.36*sin(t*.45)+x*.28;
+  const r=232+26*sin(3*u+t)+11*cos(5*u-t);
+  const z=mode===0?94*sin(2*u+t*.68):mode===1?130*cos(3*u+t):42*sin(7*u+t);
+  points.push([cos(a),sin(a),r,z,2*u+t*.55,1+.35*sin(3*u-t)]);
+ }
+ const tilt=.82+.14*sin(t*.52)+y*.31,ct=cos(tilt),st=sin(tilt);
+ for(let i=0;i<112;i++){
+  const v=i*2*PI/112;
+  ctx.globalAlpha=.12+.22*(.5+.5*cos(v*3+t));
+  ctx.lineWidth=i%9===0?1.6:.92;
+  ctx.beginPath();
+  for(const [c,s,r,z,tw,w] of points){
+   const radius=r+83*w*cos(v+tw);
+   const X=radius*c,Y=radius*s*ct+(z+104*sin(v+tw))*st;
+   ctx.lineTo(400+.87*X+.49*Y,400-.49*X+.87*Y);
+  }
+  ctx.closePath();ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+}
+function loop(now){
+ if(now-last>33){t+=Math.min(60,now-last)*.00052;last=now;x+=(tx-x)*.09;y+=(ty-y)*.09;draw()}
+ frame=requestAnimationFrame(loop)
+}
+function sync(){
+ cancelAnimationFrame(frame);
+ $('#pause').textContent=paused?'▶':'Ⅱ';
+ $('#pause').setAttribute('aria-label',paused?'Play animation':'Pause animation');
+ if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(loop)
+}
+canvas.onpointermove=e=>{tx=e.offsetX/canvas.clientWidth*2-1;ty=e.offsetY/canvas.clientHeight*2-1};
+canvas.onpointerleave=()=>{tx=ty=0};
+$('#pause').onclick=()=>{paused=!paused;sync()};
+$('#next').onclick=()=>{mode=(mode+1)%3;$('#mode').textContent=['01 / Voice','02 / Relay','03 / Pulse'][mode];draw()};
+motion.onchange=()=>{paused=motion.matches;sync()};
+document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
+new ResizeObserver(resize).observe(canvas);resize();sync();
+</script></body></html>
