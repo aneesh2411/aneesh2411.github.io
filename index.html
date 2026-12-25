@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aneesh Kalisapudi — Software Engineer · Voice AI & Backend</title>
-<meta name="description" content="Aneesh Kalisapudi builds real-time voice agents, backend systems and open-source tools for testing AI calls. Based in Irving, Texas.">
+<title>Aneesh Kalisapudi — Software Engineer · Full Stack, Data & AI</title>
+<meta name="description" content="Aneesh Kalisapudi builds full-stack applications, ETL pipelines processing over 3 TB a day, and production AI agents. Based in Irving, Texas.">
 <meta name="theme-color" content="#080c0e">
 <link rel="icon" href="favicon.svg">
 <style>
@@ -95,6 +95,11 @@ summary{grid-template-columns:1fr auto;gap:5px}summary small{grid-column:1/-1}de
 }
 @media(max-width:370px){.logo svg{display:none}.links{gap:9px}.meta time{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.builds{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-bottom:clamp(64px,8vw,115px)}
+.builds>div{border-top:1px solid var(--line);padding-top:26px}
+.builds h3{font-size:clamp(25px,2.65vw,41px);margin:20px 0 16px}
+.builds p{font-size:17px;line-height:1.65}
+@media(max-width:900px){.builds{grid-template-columns:1fr;gap:28px}.builds p{max-width:62ch}.builds h3{font-size:32px;margin:10px 0}}
 </style></head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -108,14 +113,20 @@ summary{grid-template-columns:1fr auto;gap:5px}summary small{grid-column:1/-1}de
 <div class="stage">
 <div class="intro"><div class="mono label">Software engineer</div>
 <h1>Aneesh<br>Kalisapudi<em>.</em></h1>
-<p>I build real-time voice agents and backend systems that handle thousands of calls a day.</p>
+<p>I build full-stack apps, AI agents, and data pipelines that move over 3 TB a day.</p>
 <div class="actions"><a href="#work" class="pill primary">View my work <span>↓</span></a><a href="https://github.com/aneesh2411">GitHub ↗</a></div></div>
-<div class="art"><canvas aria-hidden="true"></canvas><div class="controls mono"><button id="pause" aria-label="Pause animation">Ⅱ</button><span id="mode">01 / Voice</span><button id="next" aria-label="Next waveform">→</button></div></div>
+<div class="art"><canvas aria-hidden="true"></canvas><div class="controls mono"><button id="pause" aria-label="Pause animation">Ⅱ</button><span id="mode">01 / Data</span><button id="next" aria-label="Next waveform">→</button></div></div>
 </div>
 <div class="row meta mono"><span><i class="dot"></i> Irving, TX <time></time></span><a href="#work">Scroll to explore ↓</a></div>
 </div></section>
 <section id="work" class="wrap">
-<div class="label mono">01 / Open source</div><h2>Selected work<em>.</em></h2>
+<div class="label mono">01 / Selected work</div><h2>What I’ve shipped<em>.</em></h2>
+<div class="builds">
+<div><small>Data engineering</small><h3>3+ TB a day</h3><p>I built ETL pipelines with AWS Glue and PySpark to load data into Snowflake. I made schema validation and metadata registration reusable, cutting the time to onboard a new data source by 70%.</p></div>
+<div><small>Full-stack development</small><h3>1,000+ users</h3><p>I built both sides of a university analytics app, from FastAPI endpoints that served the data to reusable React and TypeScript components that displayed it in dashboards.</p></div>
+<div><small>Applied AI</small><h3>~10,000 calls a day</h3><p>I built AI agents that retrieve information, call tools, and hand off to staff when needed. Across 108 branches, they resolve about 55% of calls without a human agent.</p></div>
+</div>
+<h2>Open source<em>.</em></h2>
 <article><div><small>Python · Call detection</small><h3>WhoAnswered</h3>
 <p>Who picked up the phone? I built a replay tool that tests how detectors handle 29 synthetic call openings, including people, voicemail and call screeners.</p>
 <div class="actions"><a class="pill" href="https://aneesh2411.github.io/whoanswered/">Project site ↗</a><a href="https://github.com/aneesh2411/whoanswered">Source ↗</a></div></div>
@@ -132,16 +143,16 @@ summary{grid-template-columns:1fr auto;gap:5px}summary small{grid-column:1/-1}de
 <div class="row"><div>Previous booking canceled<p>Cancellation record found</p></div><em>Verified</em></div></div></article>
 </section>
 <section id="experience" class="wrap"><div class="label mono">02 / Experience</div><h2>Where I’ve worked<em>.</em></h2>
-<details open><summary><small>2026 — Present</small><div><b>Astria Digital</b><span>Solutions Engineer</span></div></summary><p>I work with customers to map call flows, build Twilio voice agents and train teams during rollout. I added automated checks in Langfuse that caught three regressions before release.</p></details>
-<details ><summary><small>2024 — 2025</small><div><b>Thinksimpl</b><span>Software Engineer</span></div></summary><p>I built Python and PySpark pipelines that moved over 3 TB a day into Snowflake. I added schema checks, retries and CloudWatch alerts to catch failures and recover from them.</p></details>
-<details ><summary><small>2023</small><div><b>Arizona State University</b><span>Software Engineering Intern</span></div></summary><p>I built FastAPI endpoints and React dashboards for a university analytics application used by more than 1,000 people.</p></details>
-<details ><summary><small>2021</small><div><b>Wipro</b><span>Project Engineer</span></div></summary><p>I developed Java and Spring Boot microservices, tuned database queries and automated deployments with Docker and Jenkins.</p></details>
+<details open><summary><small>2026 — Present</small><div><b>Astria Digital</b><span>Solutions Engineer</span></div></summary><p>I map workflows with customers, connect Twilio agents to tools through MCP, and train staff during rollout. I use session replay to reproduce failures and added Langfuse evaluations to CI that caught three regressions before release.</p></details>
+<details ><summary><small>2024 — 2025</small><div><b>Thinksimpl</b><span>Software Engineer</span></div></summary><p>I used Python and AWS Step Functions to coordinate ingestion jobs and implemented change data capture to process incremental updates. With automated retries and CloudWatch alerts, the pipelines maintained a success rate of about 99.9%.</p></details>
+<details ><summary><small>2023</small><div><b>Arizona State University</b><span>Software Engineering Intern</span></div></summary><p>I worked across the Next.js frontend and Python backend, connecting dashboard views to FastAPI routes. I built reusable React components so different views could share the same interface patterns.</p></details>
+<details ><summary><small>2021</small><div><b>Wipro</b><span>Project Engineer</span></div></summary><p>I developed Java microservices with Spring Boot and tuned database queries. Automating deployments with Docker and Jenkins helped reduce release failures by 25%.</p></details>
 </section>
-<section id="about" class="wrap"><div class="label mono">03 / About</div><h2>Behind the calls<em>.</em></h2>
-<div class="split"><div><p>When I build a voice agent, I work with the people who answer the phones. They know when a caller needs a quick answer and when it’s time to bring in a person.</p><p>I turn those conversations into Python APIs, retrieval tools and tests that replay what went wrong on a call.</p></div>
+<section id="about" class="wrap"><div class="label mono">03 / About</div><h2>How I think<em>.</em></h2>
+<div class="split"><div><p>I like tracing a number on a dashboard all the way back to the job that produced it. If it looks wrong, where did it change? In the React component, the API response, or the transformation that ran overnight?</p><p>That same curiosity led me to build Subpoena. When an AI agent says “I booked it,” I want to see the record that proves it.</p></div>
 <div class="edu"><small>Education</small><b>MS, Computer Software Engineering</b><p>Arizona State University</p><b>BTech, Computer Science</b><p>Amrita University</p></div></div></section>
 </main>
-<footer id="contact"><div class="wrap"><div class="label mono">04 / Contact</div><h2>Let’s talk<em>.</em></h2><p>Working on voice AI, backend systems or a customer deployment? Reach me on LinkedIn.</p>
+<footer id="contact"><div class="wrap"><div class="label mono">04 / Contact</div><h2>Let’s talk<em>.</em></h2><p>Building a full-stack product, a data platform, or an AI application? I’d love to hear what you’re working on.</p>
 <div class="actions"><a class="pill primary" href="https://linkedin.com/in/aneesh24/">LinkedIn ↗</a><a href="https://github.com/aneesh2411">GitHub ↗</a></div>
 <div class="row meta mono">© 2026 Aneesh Kalisapudi<a href="#top">Back to top ↑</a></div></div></footer>
 <script>
@@ -215,7 +226,7 @@ function sync(){
 canvas.onpointermove=e=>{tx=e.offsetX/canvas.clientWidth*2-1;ty=e.offsetY/canvas.clientHeight*2-1};
 canvas.onpointerleave=()=>{tx=ty=0};
 $('#pause').onclick=()=>{paused=!paused;sync()};
-$('#next').onclick=()=>{mode=(mode+1)%3;$('#mode').textContent=['01 / Voice','02 / Relay','03 / Pulse'][mode];draw()};
+$('#next').onclick=()=>{mode=(mode+1)%3;$('#mode').textContent=['01 / Data','02 / Full stack','03 / AI'][mode];draw()};
 motion.onchange=()=>{paused=motion.matches;sync()};
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
